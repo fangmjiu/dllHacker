@@ -7,13 +7,7 @@
 
 手工找白加黑过程重复，枯燥且浪费时间，所有搓了这个自动化
 
-python3写的，代码写得像屎一样，缝合怪，凑合着用吧
-
-当然这个自动化不包括其他的情况，比如说某个exe调用需要用到某个参数才能触发某个dll的某个函数等等
-
-不过有效率高，不敢说100%，99%有了吧（使用至今挖出来的都能用），而且目前来看挖到的数量也不少，算是够用了吧（不够改改代码就完了）
-
-本项目只适用于x64
+python3写的，本项目只适用于x64
 
 # 环境配置
 ## Visual Studio
@@ -24,107 +18,38 @@ python3写的，代码写得像屎一样，缝合怪，凑合着用吧
 
 这里有x64和x86的，选x64的
 
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\bin\Hostx64\x64\cl.exe
+<img width="1432" height="355" alt="image" src="https://github.com/user-attachments/assets/ddd6a236-f6b6-4565-b72b-9107d29b6727" />
 
-![](image/1.png)
-
-![](image/2.png)
-
-## INCLUDE
-
-在系统变量中新增INCLUDE变量，具体变量值如下：
-
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.22621.0\shared
-
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.22621.0\ucrt
-
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.22621.0\um
-
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.22621.0\winrt
-
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\include
-
-![](image/3.png)
-
-## LIB
-
-在系统变量中新增LIB变量，具体变量值如下：
-
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519\lib\x64
-
-C:\Program Files (x86)\Windows Kits\10\Lib\10.0.22621.0\ucrt\x64
-
-C:\Program Files (x86)\Windows Kits\10\Lib\10.0.22621.0\um\x64
-
-![](image/4.png)
-
-ps：每个人版本路径不尽相同，往当前高版本选即可
-
-## Dependencies
-
-这个主要用来看exe的导入函数和dll有哪些
-
-下载地址：https://github.com/lucasg/Dependencies
-
-![](image/5.png)
-
-记住 Dependencies.exe 的路径
-
-## signtool
-
-这个主要用来检查exe 是否包含数字签名
-
-![](image/6.png)
-
-![](image/7.png)
-
-记住 signtool.exe 的路径
+<img width="1455" height="790" alt="image" src="https://github.com/user-attachments/assets/5bf15dd4-b6d4-4e4c-961a-2a541f9dac52" />
 
 # 使用
-首先在 gogogo.py 的主函数中将一系列路径给配好
-
-![](image/8.png)
-
-
-然后直接运行即可 gogogo.py 即可
+直接运行main.py，有两个参数
 ```
-> python3 gogogo.py
+-p：指定需要检测的目录
+-tmp: 指定临时目录（用于存在exe和测试文件），测试完后记得删除目录下的文件
 ```
+例如：
+> python3 main.py -p C:\software\adcccctest -tmp C:\Users\fr\Desktop\tmp
 
-![](image/9.png)
-
-运行过程中像这些什么报错不用管，直接看最后结果就行
-
-![](image/10.png)
-
-![](image/11.png)
+<img width="1420" height="396" alt="image" src="https://github.com/user-attachments/assets/d2400719-a62c-48c4-87a7-e4096fc11e47" />
 
 # 测试效果
+坐等运行完了后，如果有可劫持的dll，就会在临时目录下生成一个result.txt
 
-如 ：
-[+] C:\Windows\System32\CameraSettingsUIHost.exe 的 DUI70.dll 存在劫持，测试源码在：C:\Users\codeT\Desktop\result\testE\CameraSettingsUIHost.exe\DUI70
+<img width="1269" height="733" alt="image" src="https://github.com/user-attachments/assets/89703237-fc47-47aa-a297-53d632c2936d" />
 
-可以看到，CameraSettingsUIHost.exe 有微软的签名
+然后根据里面的结果，找到测试源码即可
 
-![](image/12.png)
+<img width="2034" height="579" alt="image" src="https://github.com/user-attachments/assets/59a84cf1-a5aa-49ce-af82-7ffe8b5bfd50" />
 
-删除源码目录中，原本的.exp、.lib、.obj、.dll4个文件，修改DUI70.cpp源码中的runn()函数（其他函数不用改）为上线cs
+<img width="1419" height="514" alt="image" src="https://github.com/user-attachments/assets/1c712903-dba2-4e51-9ea8-6f18dc55db16" />
 
-![](image/13.png)
+后面根据cpp文件中的源码，这里用visual stdio新建一个项目，然后替换cpp中的函数即可
 
-编译DUI70.cpp
 
-![](image/14.png)
 
-将 CameraSettingsUIHost.exe 和 DUI70.dll 重新放在一个文件夹，最后运行CameraSettingsUIHost.exe
 
-![](image/15.png)
 
-成功上线
 
-注意：不要用管理员权限去跑System32目录下的文件，有蓝屏和关机的风险（笑）
 
-# 最后
-cpp源码稍改一下下，就会有更多的exe的dll可以被劫持（笑）
 
-暂存的那些exe和dll源码什么的，记得删了，占电脑内存
